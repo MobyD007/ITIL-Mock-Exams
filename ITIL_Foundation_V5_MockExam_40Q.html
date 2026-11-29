@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ITIL Foundation (v5) — 40-Question Mock Exam</title>
+<style>
+  :root {
+    --bg:#0f172a; --card:#1e293b; --card2:#182236; --ink:#e2e8f0; --muted:#94a3b8;
+    --accent:#38bdf8; --accent2:#818cf8; --ok:#22c55e; --bad:#ef4444; --board:#0b1220;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,#0f172a,#1e1b4b); color:var(--ink); min-height:100vh; }
+  .wrap { max-width:860px; margin:0 auto; padding:24px 18px 60px; }
+  header { text-align:center; padding:14px 0 8px; }
+  header h1 { font-size:clamp(20px,4vw,30px); margin:0; letter-spacing:.4px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2)); -webkit-background-clip:text;
+    background-clip:text; color:transparent; }
+  header p { color:var(--muted); margin:6px 0 0; font-size:14px; }
+  .panel { background:var(--card); border:1px solid #334155; border-radius:16px; padding:22px; margin-top:18px;
+    box-shadow:0 10px 30px rgba(0,0,0,.25); }
+  .hint { color:var(--muted); font-size:13px; line-height:1.5; }
+  .field { margin:12px 0; }
+  label { font-size:14px; color:var(--muted); }
+  input[type=text] { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #334155;
+    background:#0b1220; color:var(--ink); font-size:15px; margin-top:6px; }
+  input[type=checkbox] { width:17px; height:17px; accent-color:var(--accent); margin-right:8px; vertical-align:middle; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .chk { display:flex; align-items:center; background:#0b1220; border:1px solid #334155;
+    padding:9px 12px; border-radius:10px; font-size:14px; }
+  .btn { display:inline-block; border:0; cursor:pointer; font-size:15px; font-weight:600;
+    padding:13px 22px; border-radius:12px; color:#06202e; background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:transform .06s ease, box-shadow .15s ease; }
+  .btn:hover { transform:translateY(-1px); box-shadow:0 8px 20px rgba(56,189,248,.35); }
+  .btn.ghost { background:transparent; color:var(--ink); border:1px solid #334155; }
+  .btn.big { width:100%; margin-top:14px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;
+    margin:4px 0 12px; }
+  .prog { background:#0b1220; height:10px; border-radius:999px; overflow:hidden; border:1px solid #334155; }
+  .prog > span { display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transition:width .25s ease; }
+  .timer { font-variant-numeric:tabular-nums; font-weight:700; color:var(--accent); font-size:15px;
+    padding:6px 12px; border:1px solid #334155; border-radius:10px; background:#0b1220; }
+  .timer.warn { color:var(--bad); animation:pulse 1s infinite; }
+  @keyframes pulse { 50%{opacity:.5} }
+  .qnum { font-size:13px; color:var(--muted); }
+  .badge { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.4px; padding:3px 9px;
+    border-radius:999px; background:#0b1220; border:1px solid #334155; color:var(--muted); margin-bottom:8px; }
+  .qtext { font-size:clamp(17px,2.6vw,20px); font-weight:600; line-height:1.55; margin:4px 0 18px; }
+  .opt { display:flex; gap:12px; align-items:flex-start; padding:13px 14px; border:1px solid #334155;
+    border-radius:12px; margin-bottom:10px; cursor:pointer; background:#0b1220; transition:border-color .12s, background .12s; }
+  .opt:hover { border-color:var(--accent); }
+  .opt.sel { border-color:var(--accent); background:rgba(56,189,248,.12); }
+  .opt .letter { flex:0 0 28px; height:28px; line-height:28px; text-align:center; border-radius:8px;
+    background:#1e293b; border:1px solid #334155; font-weight:700; font-size:14px; }
+  .opt.sel .letter { background:var(--accent); color:#06202e; }
+  .opt .body { font-size:15px; line-height:1.5; }
+  .tools { display:flex; justify-content:space-between; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  .score-big { text-align:center; }
+  .score-big .mark { font-size:clamp(46px,10vw,72px); font-weight:800; }
+  .score-big .mark.pass { color:var(--ok); } .score-big .mark.fail { color:var(--bad); }
+  .stat { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px; }
+  .stat div { background:#0b1220; border:1px solid #334155; border-radius:12px; padding:10px 18px; }
+  .stat b { display:block; font-size:22px; } .stat span { font-size:12px; color:var(--muted); }
+  .rev { background:var(--card); border:1px solid #334155; border-radius:14px; padding:16px; margin-top:14px; }
+  .rev .rq { font-weight:600; font-size:15px; margin-bottom:6px; }
+  .rev .tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-left:6px; }
+  .rev .tag.c { background:rgba(34,197,94,.18); color:var(--ok); }
+  .rev .tag.w { background:rgba(239,68,68,.18); color:var(--bad); }
+  .rev .optline { font-size:14px; padding:4px 0 4px 8px; border-left:3px solid transparent; }
+  .rev .optline.right { border-color:var(--ok); color:var(--ok); }
+  .rev .optline.wrong { border-color:var(--bad); color:var(--bad); }
+  .rev .expl { font-size:13px; color:var(--muted); margin-top:6px; line-height:1.5; }
+  .foot { text-align:center; color:var(--muted); font-size:12px; margin-top:26px; line-height:1.6; }
+  .hidden { display:none; }
+  @media (max-width:560px) { .panel { padding:16px; } .tools .btn { flex:1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>ITIL® Foundation (v5) — Mock Exam</h1>
+    <p>40 hard questions · full syllabus · chapters 1–7</p>
+  </header>
+
+  <!-- START SCREEN -->
+  <div id="start" class="panel">
+    <div class="hint">
+      <b>Instructions:</b> 40 multiple-choice questions covering all chapters. One question per screen.
+      Use <b>Next/Previous</b> to navigate. Mark an option to select it. The exam auto-submits when the timer
+      reaches 00:00 (if timed). The official ITIL Foundation pass mark is <b>65%</b> (26/40).
+      <br><br>Also note the courses/links you choose are shuffled within the question and option sets so each attempt differs.
+    </div>
+    <div class="field">
+      <label for="name">Student name (optional)</label>
+      <input type="text" id="name" placeholder="e.g. Jordan" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Mode &amp; shuffling</label>
+      <div class="row">
+        <span class="chk"><input type="radio" name="mode" value="0" checked> Untimed</span>
+        <span class="chk"><input type="radio" name="mode" value="1"> Timed (40 min)</span>
+        <span class="chk"><input type="radio" name="mode" value="2"> Timed (60 min)</span>
+      </div>
+      <div class="row" style="margin-top:10px;">
+        <span class="chk"><input type="checkbox" id="shq" checked> Shuffle questions</span>
+        <span class="chk"><input type="checkbox" id="sho" checked> Shuffle options</span>
+      </div>
+    </div>
+    <button class="btn big" onclick="startQuiz()">Start Mock Exam</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz" class="panel hidden">
+    <div class="topbar">
+      <div class="qnum" id="qnum"></div>
+      <div class="timer hidden" id="timer">00:00</div>
+    </div>
+    <div class="prog"><span id="pbar"></span></div>
+    <div style="height:14px"></div>
+    <div class="badge" id="qbadge"></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="tools">
+      <button class="btn ghost" id="prevBtn" onclick="prev()">‹ Previous</button>
+      <button class="btn ghost" id="flagBtn" onclick="toggleFlag()">Flag</button>
+      <button class="btn" id="nextBtn" onclick="next()">Next ›</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results" class="panel hidden">
+    <div class="score-big">
+      <div class="mark" id="mark">0</div>
+      <div><b id="verdict"></b></div>
+      <div class="hint" id="scoreline"></div>
+    </div>
+    <div class="stat">
+      <div><b id="sCorrect">0</b><span>Correct</span></div>
+      <div><b id="sWrong">0</b><span>Incorrect</span></div>
+      <div><b id="sTime">–</b><span>Time</span></div>
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <button class="btn" onclick="showReview()">Review answers &amp; explanations</button>
+      <button class="btn ghost" style="margin-left:10px;" onclick="location.reload()">Retake</button>
+    </div>
+    <div id="review"></div>
+  </div>
+
+  <div class="foot">ITIL® Foundation (Version 5) content summary for study/revision purposes.<br>
+    Host this single file anywhere (GitHub Pages, Netlify Drop, an LMS) and share the link with students.</div>
+</div>
+
+<script>
+const DATA = [{"ch":"Ch 1 Introduction","q":"Which ITIL definition correctly completes: “…is a means of enabling value co-creation by facilitating outcomes that consumers want to achieve, without the consumer having to manage specific costs and risks.”","opts":["Product","Process","Service","Practice"],"a":2,"expl":"This is the ITIL definition of a service. A product is a configuration of an organization’s resources; a process is a set of interrelated activities. (§3.1.1)"},{"ch":"Ch 1 Introduction","q":"In ITIL, “the perceived benefits, usefulness, and importance of something” is the definition of:","opts":["Service value","Warranty","Utility","Outcome"],"a":0,"expl":"Value (and by extension service value) is defined as the perceived benefits, usefulness, and importance of something. Utility is what the service does. (§3.1.1)"},{"ch":"Ch 1 Introduction","q":"Which pairing correctly matches the ITIL definitions of utility and warranty?","opts":["Utility = how the service performs; Warranty = what the service does","Utility = what the service does; Warranty = how the service performs and the assurance it will meet agreed requirements","Utility = availability; Warranty = functionality","Sustainability = fit for purpose; Utility = environmental stewardship"],"a":1,"expl":"Utility is ‘what the service does’ (fit for purpose); warranty is ‘how the service performs’ and the assurance it meets agreed requirements (fit for use). (§3.2.4)"},{"ch":"Ch 1 Introduction","q":"Which statement about a stakeholder is correct?","opts":["Stakeholders are only individuals external to the service provider","A stakeholder is any person or group that has an interest in an organization, project, product, or service","Stakeholders must be paying customers to have a stake","Stakeholders are limited to suppliers and partners"],"a":1,"expl":"A stakeholder is any person or group with an interest in an organization, project, product, or service — and includes both internal and external parties. (Ch 1)"},{"ch":"Ch 1 Introduction","q":"In the context of service value, which statement about costs and risks is correct?","opts":["The service provider must eliminate every risk for the consumer","Costs are always financial and risks are always avoidable","The consumer bears all risks and the provider bears all costs","The service provider helps the consumer achieve outcomes while taking on some of the associated costs and risks"],"a":3,"expl":"Service providers help consumers achieve desired outcomes and, in doing so, take on some of the associated costs and risks, leveraging their specialized skills and resources. (§3.1.1)"},{"ch":"Ch 1 Introduction","q":"Which statement about utility is correct?","opts":["Utility is the assurance a service will meet agreed requirements","Utility is the functionality offered to meet a particular need, and determines whether a service is ‘fit for purpose’","Utility is the amount of money spent on a service","Utility is the result for a stakeholder enabled by a service"],"a":1,"expl":"Utility is ‘what the service does’ — the functionality offered to meet a need; it determines fit for purpose. Warranty determines fit for use. (§3.2.4)"},{"ch":"Ch 2 Four Dimensions","q":"Which of the ITIL Four Dimensions is primarily concerned with culture, leadership, organizational structure, and skills and competencies?","opts":["Value streams and processes","Organizations and people","Information and technology","Partners and suppliers"],"a":1,"expl":"‘Organizations and people’ covers culture (2.2.1), leadership (2.2.2), organizational structure (2.2.3), and skills and competencies (2.2.4), plus the impact of AI on the workforce (2.2.5). (§2.2)"},{"ch":"Ch 2 Four Dimensions","q":"Which statement correctly distinguishes a value stream from a process in ITIL?","opts":["A value stream is a series of steps used to create and deliver products/services to a consumer; a process is a set of interrelated or interacting activities that transform inputs into outputs","A value stream transforms inputs into outputs; a process creates value","Value streams are ‘as designed’ and processes are ‘as performed’","A value stream and a process are two names for the same concept"],"a":0,"expl":"A process is ‘a set of interrelated or interacting activities that transform inputs into outputs’; a value stream is the flow of steps used to create and deliver products and services to a consumer. (§2.3.1)"},{"ch":"Ch 2 Four Dimensions","q":"How should the ITIL Four Dimensions be considered when managing a service?","opts":["Holistically and collectively, with no specific order or hierarchy","In a fixed order of priority, with people first","Independently, one dimension at a time","Only the value streams and processes dimension matters"],"a":0,"expl":"The four dimensions are collectively critical; none is sufficient on its own, and they should be considered holistically and collectively, in no specific order or hierarchy. (§2.1)"},{"ch":"Ch 2 Four Dimensions","q":"Which ITIL dimension addresses how an organization acquires, uses, and manages data, information, and knowledge, and whether technology is being used correctly?","opts":["Value streams and processes","Information and technology","Organizational structure","Partners and suppliers"],"a":1,"expl":"‘Information and technology’ covers technology/AI (2.4.1), data, information, and knowledge (2.4.2), and ensuring value from technology (2.4.3). (§2.4)"},{"ch":"Ch 2 Four Dimensions","q":"In the ‘value streams and processes’ dimension, which statement about partners and suppliers is correct?","opts":["A supplier is the same thing as a partner and the terms are interchangeable","Partners are always used only when internal capacity is insufficient","Service providers can never work in a partnership","A supplier supplies products or services to another organization, while a partner works alongside an organization toward a shared objective in a closer relationship"],"a":3,"expl":"A supplier provides products/services to another organization; a partner cooperates toward shared objectives — often a closer, more collaborative relationship. This dimension covers the roles, policies, and relationships with them. (§2.5)"},{"ch":"Ch 2 Four Dimensions","q":"The ITIL Four Dimensions are constrained or influenced by several external factors. Which framework does ITIL commonly reference to describe these external factors?","opts":["SWOT","VUCA","PESTLE (Political, Economic, Social, Technological, Legal, Environmental)","SMART"],"a":2,"expl":"The Four Dimensions are influenced by external factors often described using the PESTLE framework (Political, Economic, Social, Technological, Legal, Environmental), though similar models may be used. (§2.1)"},{"ch":"Ch 3 Digital Products & Services","q":"Per ITIL (v5), a digital service is defined as:","opts":["An intangible product that has no reliance on digital technology","A digital product that is shipped in a physical form","A service that fully or largely relies on digital products","Any service that is advertised online"],"a":2,"expl":"A digital service is ‘a service that fully or largely relies on digital products’ — digital services are always based on digital products. (§3.1.2)"},{"ch":"Ch 3 Digital Products & Services","q":"Which statement correctly distinguishes a digital product from a digital service?","opts":["A digital product is a service that relies fully on digital products","A digital product is a combination of an organization’s digital-technology resources designed to offer value; a digital service fully or largely relies on digital products","A digital service is a tangible physical device and a digital product is intangible software","There is no meaningful distinction between them"],"a":1,"expl":"A digital product is a combination of an organization’s resources based on digital technology, designed to offer value; a digital service relies (fully or largely) on digital products. (§3.1.2)"},{"ch":"Ch 3 Digital Products & Services","q":"In a service relationship, the role that “defines the requirements for products and services and takes responsibility for the outcomes of service consumption” is the:","opts":["Sponsor","User","Product vendor","Customer"],"a":3,"expl":"The customer defines requirements and takes responsibility for the outcomes of service consumption; the sponsor authorizes budget; the user uses the service. (§3.2.1.1)"},{"ch":"Ch 3 Digital Products & Services","q":"A service relationship focused on innovation and growth, involving the strategic level and bespoke services with unique value propositions, is best described as:","opts":["Basic","Cooperative","Transactional","Collaborative (partnership)"],"a":3,"expl":"The collaborative (partnership) type is focused on innovation and growth, spans operational/tactical/strategic levels, and uses bespoke or outcome-based agreements. Basic is support/efficiency; cooperative is improvement/effectiveness. (§3.2.2)"},{"ch":"Ch 3 Digital Products & Services","q":"Which is the ITIL definition of service quality?","opts":["The technical performance of the underlying infrastructure","The price of the service compared to competitors","The sum of the characteristics of a service that are relevant to its ability to satisfy stated and implied needs","The same as the service level agreement"],"a":2,"expl":"Service quality is ‘the sum of the characteristics of a service that are relevant to its ability to satisfy stated and implied needs,’ which is then translated into metrics. (§3.2.4)"},{"ch":"Ch 3 Digital Products & Services","q":"Into which four categories do service level metrics fall, per ITIL (v5)?","opts":["Utility, warranty, cost, and risk","Availability, capacity, security, and continuity","Functionality, performance, reliability, and usability","Utility, warranty, sustainability, and experience"],"a":3,"expl":"Service level metrics fall into four categories: utility, warranty, sustainability, and experience. All four are present to a greater or lesser degree in every service. (§3.2.4)"},{"ch":"Ch 3 Digital Products & Services","q":"Per ITIL (v5), at a minimum, an SLA describing a digital service should define:","opts":["Utility, warranty, and sustainability (and user experience when consumed by users)","Utility and warranty only","Costs and risks only","Availability and capacity only"],"a":0,"expl":"At the very least, SLAs describing a digital service should describe utility, warranty, and sustainability; when consumed by users, it is good practice to include user experience metrics rather than a separate experience SLA. (§3.2.5)"},{"ch":"Ch 4 Lifecycle","q":"Which is the correct order of the eight ITIL Product and Service Lifecycle activities (v5)?","opts":["Design, Discover, Build, Acquire, Operate, Transition, Deliver, Support","Discover, Build, Design, Acquire, Transition, Operate, Support, Deliver","Design, Transition, Acquire, Build, Discover, Operate, Deliver, Support","Discover, Design, Acquire, Build, Transition, Operate, Deliver, Support"],"a":3,"expl":"The eight lifecycle activities in order are: Discover, Design, Acquire, Build, Transition, Operate, Deliver, and Support. (§4.1)"},{"ch":"Ch 4 Lifecycle","q":"The purpose of which lifecycle activity is to “explore and prioritize needs and opportunities for the product and service” and analyse the business context (e.g., PESTLE)?","opts":["Design","Acquire","Discover","Deliver"],"a":2,"expl":"The ‘discover’ activity explores and prioritizes needs and opportunities and analyses the business context (including PESTLE) at organizational, portfolio, and product levels. (§4.2)"},{"ch":"Ch 4 Lifecycle","q":"The purpose of which lifecycle activity is to “secure and allocate necessary resources efficiently, ensuring the sustainability and scalability of products and services,” and includes identifying, selecting, and onboarding suppliers?","opts":["Build","Acquire","Design","Transition"],"a":1,"expl":"The ‘acquire’ activity secures and allocates necessary resources efficiently, ensuring sustainability and scalability; it includes supplier identification, selection, and onboarding. (§4.4)"},{"ch":"Ch 4 Lifecycle","q":"The purpose of which lifecycle activity is to “identify and resolve incidents, fulfil disaster recovery procedures, and capture the consumer’s feedback”?","opts":["Operate","Deliver","Transition","Support"],"a":3,"expl":"The ‘support’ activity identifies and resolves incidents, fulfils disaster recovery procedures, and captures consumer feedback. (§4.9)"},{"ch":"Ch 4 Lifecycle","q":"Which statement correctly differentiates the ‘operate’ and ‘deliver’ activities?","opts":["Operate provides services to users; deliver maintains the products","Operate focuses on maintaining products in an agreed working state; deliver focuses on providing the agreed services to users","Operate and deliver are identical activities","Deliver builds the products and operate tests them"],"a":1,"expl":"‘Operate’ maintains and monitors products so services can be delivered, while ‘deliver’ provides the agreed level of services to users and customers (driven by SLAs) and gathers feedback. (§4.7, §4.8)"},{"ch":"Ch 4 Lifecycle","q":"The purpose of which lifecycle activity is to “create prototypes and specifications for products and services, detailing their functionality, user experience, and operational framework”?","opts":["Design","Build","Acquire","Discover"],"a":0,"expl":"The ‘design’ activity creates prototypes and specifications detailing functionality, user experience, and the operational framework, meeting or predicting stakeholders’ needs. (§4.3)"},{"ch":"Ch 5 Value System","q":"Which are the five components that together form the ITIL Value System (v5)?","opts":["Guiding principles, value chain, management practices, continual improvement, and governance of digital technology","Guiding principles, governance, service value chain, practices, and continual improvement","Utility, warranty, sustainability, experience, and service level","Discover, design, acquire, build, and transition"],"a":0,"expl":"The five components are: guiding principles, value chain, management practices, continual improvement, and governance of digital technology — together forming the ITIL VS. (§5.1)"},{"ch":"Ch 5 Value System","q":"The key inputs to the ITIL Value System are:","opts":["Opportunity and demand","Cost and risk","Utility and warranty","People and technology"],"a":0,"expl":"The key inputs to the ITIL VS are opportunity (options to add value or improve) and demand (need for products and services). (§5.1)"},{"ch":"Ch 5 Value System","q":"Per ITIL (v5), how many management practices does ITIL describe, and into how many groups are they organized?","opts":["24 practices in 2 groups","34 practices in 2 groups","34 practices in 3 groups","34 practices in 4 groups"],"a":1,"expl":"ITIL (v5) describes 34 management practices grouped into two: product and service management practices, and general management practices. (§5.5)"},{"ch":"Ch 5 Value System","q":"An organization is at risk of over-engineering its improvement initiative. Which guiding principle most directly advises using the minimum number of steps and avoiding unnecessary complexity?","opts":["Start where you are","Focus on value","Keep it simple and practical","Optimize and automate"],"a":2,"expl":"‘Keep it simple and practical’ recommends the minimum number of steps and avoiding unnecessary complexity that adds cost and no value. (§5.2.6)"},{"ch":"Ch 5 Value System","q":"A service provider is investing heavily in a feature that brings no benefit to stakeholders. Which guiding principle, if applied, would most directly correct this situation?","opts":["Optimize and automate","Collaborate and promote visibility","Focus on value","Progress iteratively with feedback"],"a":2,"expl":"‘Focus on value’ requires that everything the organization does is mapped back to value for the stakeholders, and that value is defined in terms of the service consumer’s outcomes. (§5.2.1)"},{"ch":"Ch 5 Value System","q":"An organization wants to redesign its IT service management but already has significant value in its existing processes and tools. Which guiding principle advises building on this current state rather than starting from scratch?","opts":["Think and work holistically","Progress iteratively with feedback","Optimize and automate","Start where you are"],"a":3,"expl":"‘Start where you are’ encourages building on what already exists to avoid unnecessary waste, notably by measuring the current state before changing anything. (§5.2.2)"},{"ch":"Ch 5 Value System","q":"In the ITIL Continual Improvement Model, which step directly follows “What is the vision?”","opts":["Where do we want to be?","Where are we now?","How do we get there?","Take action"],"a":1,"expl":"The model proceeds: What is the vision? → Where are we now? → Where do we want to be? → How do we get there? → Take action → Are we getting there? → How do we keep the improvements relevant? (§5.6.1)"},{"ch":"Ch 5 Value System","q":"Which statement about the ITIL Continual Improvement Model is correct?","opts":["Logic and common sense should prevail; the steps need not be linear and a previous step may be revisited","Its steps should always be followed in strict, linear sequence","It applies only to simple, highly predictable improvements","It removes the need to define a vision for the initiative"],"a":0,"expl":"The steps do not need to be executed in a linear sequence, and it may be necessary to re-evaluate and revisit a previous step; logic and common sense should always prevail. (§5.6.1)"},{"ch":"Ch 5 Value System","q":"In ITIL (v5), the organization’s value chain is best described as:","opts":["A single sequence mapped for a specific consumer","A collection of management practices","The entire set of the eight lifecycle activities that enables value through the provision of a product or service","The same thing as a value stream"],"a":2,"expl":"The value chain is ‘an entire set of activities that enables value through the provision of a product or service’ — these are the eight lifecycle activities; an organization may perform all or some of them. (§5.1)"},{"ch":"Ch 6 Value Streams","q":"Per ITIL (v5), a value stream that enables value for consumers in the form intended by the organization’s operating model is called a:","opts":["Enabling value stream","Supporting process","Core value stream","Value chain"],"a":2,"expl":"A core value stream enables value for consumers in the form intended by the operating model, while an enabling value stream enables value for internal customers to support the core value streams. (§6.2)"},{"ch":"Ch 6 Value Streams","q":"Which statement about improving value streams is correct in ITIL (v5)?","opts":["Value streams are managed directly by re-engineering each step","Value stream management is a one-off mapping exercise","Value streams are identical to the operating model","Value streams cannot be managed directly, so improvement is achieved indirectly by improving the value chain and the management practices"],"a":3,"expl":"Value streams have high variability and cannot be managed directly; continual improvement is achieved indirectly by improving the value chain and the practices that enable and support them. (§6.4)"},{"ch":"Ch 7 Next Steps","q":"According to ITIL (v5) Chapter 7, which is the recommended sequence for improving an organization?","opts":["Improve value for stakeholders; design the value system; evaluate the value system","Evaluate the value system; design the value system; improve value for stakeholders","Design the value system; evaluate and improve the value system; improve value for stakeholders","Design the value system; improve value for stakeholders; evaluate the value system"],"a":2,"expl":"The improvement sequence is: (1) designing a value system, (2) evaluating and improving a value system, and (3) improving value for stakeholders. (§7.1)"},{"ch":"Ch 6 Value Streams","q":"Why does ITIL (v5) recommend analyzing and mapping value streams as part of continual improvement?","opts":["Because value stream mapping reveals where value is created and where waste and delays occur, so improvement effort is focused on the most important steps","To replace the management practices with a single standardized process","To prove that the organization has followed the design pattern exactly as documented","To separate value streams from the value chain activities"],"a":0,"expl":"Mapping a value stream shows the actual flow of work as performed; the organization can then see where value is added and where waste, delays, or inefficiencies occur, and focus improvement there. (§6.4)"},{"ch":"Ch 7 Next Steps","q":"In the context of the ITIL value system, which statement about PRINCE2 is correct?","opts":["PRINCE2 is project management guidance that complements ITIL and is useful for running projects to deliver products and services","PRINCE2 provides general management practices that replace the ITIL guiding principles","PRINCE2 reduces the ITIL practices to three project-related activities","PRINCE2 is a service management framework that supersedes the ITIL value chain"],"a":0,"expl":"PRINCE2 is a project management method (guidance on managing projects). The ITIL guidance complements other frameworks; projects following PRINCE2 are a common way to implement changes in a service provider, so the two are used together. (§7.3.2)"},{"ch":"Ch 7 Next Steps","q":"How does ITIL Foundation (v5) describe the relationship between ITIL and DevOps?","opts":["ITIL should be replaced by DevOps, as its practices conflict with DevOps culture","DevOps only applies outside the ITIL value system","DevOps is a subset of the ITIL management practices","ITIL and DevOps are complementary: ITIL practices enable value creation, and ITIL complements DevOps without competing with it"],"a":3,"expl":"ITIL and DevOps are complementary. They both contribute to creating value: ITIL practices can be used to complement the DevOps approach, and adopting DevOps does not mean letting go of ITIL. (§7.2.1; Capability and maturity, DevOps section)"}];
+const N = DATA.length;
+const PASS = 0.65;
+let order = [], opts = [], sel = [], flags = [];
+let cur = 0, timed = 0, seconds = 0, timerId = null, finished = false, startTs = 0;
+
+function shuffle(a) {
+  a = a.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  const shq = document.getElementById('shq').checked;
+  const sho = document.getElementById('sho').checked;
+  timed = parseInt(document.querySelector('input[name=mode]:checked').value, 10);
+  order = DATA.map((_, i) => i);
+  if (shq) order = shuffle(order);
+  opts = DATA.map(q => {
+    let arr = q.opts.map((t, i) => ({ t, right: (i === q.a) }));
+    if (sho) arr = shuffle(arr);
+    return arr;
+  });
+  sel = new Array(N).fill(-1);
+  flags = new Array(N).fill(false);
+  cur = 0; startTs = Date.now();
+  document.getElementById('start').classList.add('hidden');
+  document.getElementById('quiz').classList.remove('hidden');
+  if (timed > 0) {
+    seconds = timed * 60;
+    document.getElementById('timer').classList.remove('hidden');
+    timerId = setInterval(tick, 1000);
+    renderTimer();
+  }
+  render();
+}
+
+function tick() {
+  seconds--;
+  if (seconds <= 0) { clearInterval(timerId); seconds = 0; renderTimer(); alert('Time is up — submitting your answers.'); finish(); }
+  else renderTimer();
+}
+
+function renderTimer() {
+  const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const s = String(seconds % 60).padStart(2, '0');
+  const el = document.getElementById('timer');
+  el.textContent = m + ':' + s;
+  el.classList.toggle('warn', seconds <= 120);
+}
+
+function qData(i) { const oi = order[i]; return { q: DATA[oi], orig: oi }; }
+
+function render() {
+  const { q, orig } = qData(cur);
+  document.getElementById('qnum').textContent = 'Question ' + (cur + 1) + ' of ' + N;
+  document.getElementById('qbadge').textContent = q.ch;
+  document.getElementById('qtext').textContent = q.q;
+  document.getElementById('pbar').style.width = ((cur + 1) / N * 100) + '%';
+  const wrap = document.getElementById('opts');
+  wrap.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  opts[orig].forEach((o, idx) => {
+    const div = document.createElement('div');
+    div.className = 'opt' + (sel[orig] === idx ? ' sel' : '');
+    div.onclick = () => select(orig, idx);
+    div.innerHTML = '<div class="letter">' + letters[idx] + '</div><div class="body"></div>';
+    div.querySelector('.body').textContent = o.t;
+    wrap.appendChild(div);
+  });
+  document.getElementById('prevBtn').disabled = (cur === 0);
+  document.getElementById('nextBtn').textContent = (cur === N - 1) ? 'Submit ✓' : 'Next ›';
+  document.getElementById('flagBtn').style.opacity = flags[cur] ? '1' : '.55';
+  document.getElementById('flagBtn').textContent = flags[cur] ? 'Flagged ★' : 'Flag';
+}
+
+function select(origIdx, optIdx) { sel[origIdx] = optIdx; render(); }
+
+function next() {
+  if (cur === N - 1) {
+    const unanswered = sel.filter(s => s < 0).length;
+    if (unanswered > 0 && !confirm('You have ' + unanswered + ' unanswered question(s). Submit anyway?')) return;
+    finish();
+  } else { cur++; render(); }
+}
+
+function prev() { if (cur > 0) { cur--; render(); } }
+function toggleFlag() { flags[cur] = !flags[cur]; render(); }
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quiz').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') {
+    if (cur < N - 1) { cur++; render(); } else { next(); }
+  } else if (e.key === 'ArrowLeft') { if (cur > 0) { cur--; render(); } }
+  else if (e.key >= '1' && e.key <= '4') { const oi = order[cur]; if (sel[oi] !== parseInt(e.key,10)-1) { sel[oi] = parseInt(e.key,10)-1; render(); } }
+});
+
+function finish() {
+  if (finished) return; finished = true;
+  if (timerId) clearInterval(timerId);
+  let correct = 0; const review = [];
+  order.forEach((origIdx, pos) => {
+    const q = DATA[origIdx];
+    const picked = sel[origIdx];
+    const ok = (picked >= 0 && opts[origIdx][picked].right);
+    if (ok) correct++;
+    review.push({ q, picked, ok, opts: opts[origIdx], pos });
+  });
+  const pct = Math.round(correct / N * 100);
+  const pass = pct >= PASS * 100;
+  const secs = Math.round((Date.now() - startTs) / 1000);
+  const mm = Math.floor(secs / 60), ss = secs % 60;
+  const timeStr = (mm > 0 ? mm + 'm ' : '') + ss + 's';
+
+  const name = document.getElementById('name').value.trim();
+  document.getElementById('quiz').classList.add('hidden');
+  const res = document.getElementById('results');
+  res.classList.remove('hidden');
+
+  const mark = document.getElementById('mark');
+  mark.textContent = pct + '%';
+  mark.className = 'mark ' + (pass ? 'pass' : 'fail');
+  document.getElementById('verdict').textContent =
+    (pass ? 'PASS — ' : 'FAIL — ') + (name ? name + ', you ' : 'You ') +
+    (pass ? 'met the 65% pass mark.' : 'did not yet meet the 65% pass mark. Review below.');
+  document.getElementById('scoreline').textContent = correct + ' of ' + N + ' correct (' + pct + '%) · ' +
+    (N - correct) + ' incorrect · Pass mark 65% (26/40).';
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sWrong').textContent = N - correct;
+  document.getElementById('sTime').textContent = timeStr;
+  document.getElementById('review').innerHTML = '';
+  document.getElementById('review').dataset.review = JSON.stringify(review);
+  document.getElementById('review').dataset.name = name || '';
+  document.getElementById('review').dataset.time = timeStr;
+}
+
+function showReview() {
+  const c = document.getElementById('review');
+  const review = JSON.parse(c.dataset.review || '[]');
+  const letters = ['A', 'B', 'C', 'D'];
+  c.innerHTML = '<h3 style="margin:22px 0 6px;">Answer review</h3>';
+  review.forEach(r => {
+    const box = document.createElement('div');
+    box.className = 'rev';
+    const correctLetter = letters[r.opts.findIndex(o => o.right)];
+    const pickedLetter = r.picked >= 0 ? letters[r.picked] : '—';
+    box.innerHTML =
+      '<div class="rq">Q' + (r.pos + 1) + '. ' + r.q.q +
+      '<span class="tag ' + (r.ok ? 'c' : 'w') + '">' + (r.ok ? 'Correct' : 'Incorrect') + '</span></div>' +
+      '<div class="badge">' + r.q.ch + '</div>';
+    r.opts.forEach((o, i) => {
+      const line = document.createElement('div');
+      line.className = 'optline' + (o.right ? ' right' : (r.picked === i && !o.right ? ' wrong' : ''));
+      line.textContent = letters[i] + '. ' + o.t + (o.right ? '  ✓ (correct)' : (r.picked === i ? '  ✗ (your answer)' : ''));
+      box.appendChild(line);
+    });
+    box.insertAdjacentHTML('beforeend',
+      '<div class="expl"><b>Your answer:</b> ' + pickedLetter +
+      ' &nbsp;|&nbsp; <b>Correct:</b> ' + correctLetter + '<br>' + r.q.expl + '</div>');
+    c.appendChild(box);
+  });
+}
+</script>
+</body>
+</html>
